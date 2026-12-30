@@ -15,9 +15,9 @@ Steps to generate JWT token
 - Payload
 
   ```bash
-    email:satish.jhanwer@gmail.com
-    password:Satish@123
-    name:Satish Jhanwer
+    email:user@example.com
+    password:<your password>
+    name:Example User
   ```
 
 - Returns
@@ -34,8 +34,8 @@ Steps to generate JWT token
 - Payload
 
   ```bash
-    email:satish.jhanwer@gmail.com
-    password:Satish@123
+    email:user@example.com
+    password:<your password>
   ```
 
 - Returns
