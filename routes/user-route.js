@@ -39,11 +39,11 @@ userRouter.route('/login').post(async (req, res, next) => {
   }
   try {
     const user = await User.findOne({ email });
-    if (bcrypt.compareSync(password, user.password)) {
+    if (user && bcrypt.compareSync(password, user.password)) {
       const token = createJWT({ id: user._id });
       return res.json({ token: token });
     }
-    return res.status(500).send('Something got broke, We are working on it.');
+    return res.status(401).json({ error: 'Invalid email or password' });
   } catch (err) {
     return next(err);
   }

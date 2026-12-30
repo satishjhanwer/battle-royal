@@ -21,7 +21,7 @@ When fixing an item, also remove its entry from "Known breakage" in `CLAUDE.md`,
 
 ## 3. Wrong behaviour
 
-- [ ] **Failed login returns 500** [read]: both a wrong password and an unknown email (`user` is null) should return 401.
+- [x] **Failed login returns 500** [read]: both a wrong password and an unknown email (`user` is null) should return 401.
 - [ ] **Invalid token returns 500** [tested]: should be 401.
 - [ ] **`/api/search` with no params returns 500** [read]: the `$and` array is empty.
 - [ ] **`/api/stats` win/loss is guessed by frequency** [read]: it assumes the most common outcome is a win, and returns 500 with fewer than two outcomes. Look outcomes up by value.

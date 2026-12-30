@@ -100,3 +100,8 @@ test('errors return generic JSON without a stack trace', async () => {
   assert.strictEqual(res.status, 400);
   assert.deepStrictEqual(await res.json(), { error: 'Something failed!' });
 });
+
+test('failed login returns 401', async () => {
+  assert.strictEqual((await post('/user/login', { ...credentials, password: 'wrong' })).status, 401);
+  assert.strictEqual((await post('/user/login', { ...credentials, email: 'nobody@example.com' })).status, 401);
+});
