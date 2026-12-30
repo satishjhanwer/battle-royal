@@ -32,6 +32,6 @@ When fixing an item, also remove its entry from "Known breakage" in `CLAUDE.md`,
 - [x] **No tests** [read]: `yarn test` always exits 1. Start with auth, search and stats.
 - [ ] **Lint fails on CRLF checkouts** [tested]: add a `.gitattributes` with `* text=auto eol=lf`.
 - [ ] **No working way to load battle data** [read]: `utils/data-import.js` is unused and needs a missing `file/battles.csv` and a nonexistent `app.schema`. Repair it or delete it along with `csvtojson`.
-- [ ] **Undeclared Babel plugin** [read]: `.babelrc` uses `polyfill-corejs3`, which is only installed transitively. Declare or remove it.
+- [x] **Undeclared Babel plugin** [read]: `.babelrc` uses `polyfill-corejs3`, which is only installed transitively. Declare or remove it.
 - [ ] **Unused code** [read]: the `async` dependency, `comparePassword` in `models/user.js`, and the leftover `console.log(count)` in `routes/battle-route.js`.
 - [ ] **README deployment section is outdated** [read]: it relies on MLab, which has shut down; check whether the Heroku URLs still work.

@@ -1,13 +1,9 @@
 {
   "presets": [
-    ["@babel/preset-env", { "modules": "commonjs" }]
-  ],
-  "plugins": [
     [
-      "polyfill-corejs3",
+      "@babel/preset-env",
       {
-        "method": "entry-global",
-        "version": "3.22"
+        "modules": "commonjs"
       }
     ]
   ]
