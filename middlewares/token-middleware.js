@@ -10,7 +10,7 @@ const tokenMiddleware = (req, res, next) => {
 const verifyJWTMiddleware = (req, res, next) => {
   verifyJWT(req.headers['x-access-token'], (err, decoded) => {
     if (err) {
-      res.status(500).json({ status: 'error', message: err.message });
+      res.status(401).json({ status: 'error', message: err.message });
     } else {
       req.userId = decoded.id;
       next();

@@ -105,3 +105,7 @@ test('failed login returns 401', async () => {
   assert.strictEqual((await post('/user/login', { ...credentials, password: 'wrong' })).status, 401);
   assert.strictEqual((await post('/user/login', { ...credentials, email: 'nobody@example.com' })).status, 401);
 });
+
+test('invalid token returns 401', async () => {
+  assert.strictEqual((await get('/api/count', { 'x-access-token': 'bad' })).status, 401);
+});
