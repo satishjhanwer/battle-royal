@@ -17,7 +17,7 @@ When fixing an item, also remove its entry from "Known breakage" in `CLAUDE.md`,
 - [x] **JWT secret is hardcoded as a fallback** [read]: in `utils/token-generator.js`. Fail at startup when `TOKEN_SECRET` is unset, and rotate the secret anywhere the fallback was used.
 - [x] **Query operator injection** [read]: `/api/search` uses query params as Mongo field names, and `/user/login` passes `req.body.email` into the filter unchecked. Allow only known fields and string values.
 - [x] **README shows a sample email and password** [read]: replace with dummy values; if the password was ever real, change it.
-- [ ] **Stack traces can reach clients** [tested]: non-XHR errors fall through to Express's default handler, which prints the stack unless `NODE_ENV=production`. Return a generic JSON error from `clientErrorHandler`.
+- [x] **Stack traces can reach clients** [tested]: non-XHR errors fall through to Express's default handler, which prints the stack unless `NODE_ENV=production`. Return a generic JSON error from `clientErrorHandler`.
 
 ## 3. Wrong behaviour
 

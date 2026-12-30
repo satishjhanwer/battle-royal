@@ -90,3 +90,13 @@ test('rejects query operators and unknown fields', async () => {
   assert.strictEqual((await post('/user/login', { ...credentials, email: { $ne: null } })).status, 400);
   assert.strictEqual((await post('/user/login')).status, 400);
 });
+
+test('errors return generic JSON without a stack trace', async () => {
+  const res = await fetch(base + '/user/login', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: '{bad json'
+  });
+  assert.strictEqual(res.status, 400);
+  assert.deepStrictEqual(await res.json(), { error: 'Something failed!' });
+});
