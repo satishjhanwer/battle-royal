@@ -1473,6 +1473,7 @@ __metadata:
     "@eslint/js": "npm:^10.0.1"
     async: "npm:3.2.6"
     bcryptjs: "npm:3.0.3"
+    body-parser: "npm:2.4.0"
     csvtojson: "npm:2.0.14"
     eslint: "npm:10.12.0"
     express: "npm:5.3.0"
@@ -1492,7 +1493,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"body-parser@npm:^2.3.0":
+"body-parser@npm:2.4.0, body-parser@npm:^2.3.0":
   version: 2.4.0
   resolution: "body-parser@npm:2.4.0"
   dependencies:
