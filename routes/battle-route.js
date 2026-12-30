@@ -17,7 +17,6 @@ battleRouter.route('/list').get(async (req, res) => {
 battleRouter.route('/count').get(async (req, res) => {
   try {
     const count = await Battle.countDocuments({});
-    console.log(count);
     return res.json({ total: count });
   } catch {
     return res.status(500).send('Something got broke, We are working on it.');
