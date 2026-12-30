@@ -1,33 +1,20 @@
 import path from 'path';
 import csv from 'csvtojson';
+import Battle from '../models/battle';
+import { mongoose } from '../db/mongoose';
 
-const createDocument = (docToSave, collection, callback) => {
-  const res = new collection(docToSave);
-  res
-    .save()
-    .then((doc) => {
-      callback('', doc);
-    })
-    .catch((e) => {
-      callback(e, '');
-    });
+const importBattles = async () => {
+  if (await Battle.countDocuments({})) {
+    throw new Error('The battle collection already has data, nothing was imported');
+  }
+  const rows = await csv().fromFile(path.resolve('./file/battles.csv'));
+  const battles = await Battle.insertMany(rows);
+  console.log(`Imported ${battles.length} battles`);
 };
 
-module.exports = (app) => {
-  const csvFilePath = path.resolve('./file/battles.csv');
-  csv()
-    .fromFile(csvFilePath)
-    .then((jsonObj) => {
-      // TODO Change this
-      const collection = app.schema.battles;
-      jsonObj.forEach((object) => {
-        createDocument(object, collection, (err) => {
-          if (err) {
-            console.log('Error in saving doc : ', err);
-          } else {
-            console.log('Documents inserted successfully');
-          }
-        });
-      });
-    });
-};
+importBattles()
+  .catch((err) => {
+    console.error(err.message);
+    process.exitCode = 1;
+  })
+  .finally(() => mongoose.disconnect());

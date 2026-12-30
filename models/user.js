@@ -22,15 +22,9 @@ const UserSchema = new Schema({
 });
 
 UserSchema.pre('save', async function() {
+  if (!this.isModified('password')) return;
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);
 });
-
-UserSchema.methods.comparePassword = function(password, callback) {
-  bcrypt.compare(password, this.password, function(err, isMatch) {
-    if (err) return callback(err);
-    callback(null, isMatch);
-  });
-};
 
 export default mongoose.model('users', UserSchema, 'users');

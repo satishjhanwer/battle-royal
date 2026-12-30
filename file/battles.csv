@@ -1,0 +1,9 @@
+name,year,battle_number,attacker_king,defender_king,attacker_1,defender_1,attacker_outcome,battle_type,major_death,major_capture,attacker_size,defender_size,attacker_commander,defender_commander,summer,location,region,note
+Dummy Battle 1,298,1,Joffrey/Tommen Baratheon,Robb Stark,Lannister,Tully,win,pitched battle,1,0,15000,4000,Commander A,Commander B,1,Golden Tooth,The Westerlands,Dummy data
+Dummy Battle 2,298,2,Joffrey/Tommen Baratheon,Robb Stark,Lannister,Tully,win,ambush,0,1,1200,300,Commander C,Commander D,1,Mummer's Ford,The Riverlands,Dummy data
+Dummy Battle 3,298,3,Robb Stark,Joffrey/Tommen Baratheon,Stark,Lannister,win,ambush,1,1,1800,6000,Commander E,Commander A,1,Whispering Wood,The Riverlands,Dummy data
+Dummy Battle 4,298,4,Robb Stark,Joffrey/Tommen Baratheon,Stark,Lannister,loss,pitched battle,1,1,18000,20000,Commander F,Commander G,1,Green Fork,The Riverlands,Dummy data
+Dummy Battle 5,299,5,Balon/Euron Greyjoy,Robb Stark,Greyjoy,Stark,win,siege,0,1,20,,Commander H,Commander I,1,Winterfell,The North,Dummy data
+Dummy Battle 6,299,6,Stannis Baratheon,Joffrey/Tommen Baratheon,Baratheon,Lannister,loss,pitched battle,1,1,21000,7250,Commander J,Commander K,1,King's Landing,The Crownlands,Dummy data
+Dummy Battle 7,300,7,Joffrey/Tommen Baratheon,Robb Stark,Lannister,Tully,win,siege,0,0,3000,,Commander L,Commander M,0,Riverrun,The Riverlands,Dummy data
+Dummy Battle 8,300,8,Joffrey/Tommen Baratheon,Balon/Euron Greyjoy,Tyrell,Greyjoy,win,,0,0,,200,Commander N,Commander O,0,,The Reach,Dummy data

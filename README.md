@@ -1,9 +1,13 @@
 # Battle Royal API
 
-## Heroku and MLab
+## Running
 
-1. Configured database on MLab and provided the env variable
-2. Configure `DB_URL`, `TOKEN_SECRET`, `PORT` env variables on heroku
+1. Have a MongoDB instance available
+2. Set the `TOKEN_SECRET` (required), `DB_URL` (default `mongodb://localhost:27017/battle-royal`) and
+   `PORT` (default `3000`) env variables
+3. Run `yarn install`
+4. Optionally run `yarn import-data` to load the made-up sample battles from `file/battles.csv` into an empty database
+5. Run `yarn start` (or `yarn dev` to reload on changes)
 
 ## APIs
 
@@ -11,13 +15,13 @@ Steps to generate JWT token
 
 ### Create New User
 
-- URL - `https://battle-royal-api.herokuapp.com/user/` (POST)
+- URL - `http://localhost:3000/user/` (POST)
 - Payload
 
   ```bash
-    email:satish.jhanwer@gmail.com
-    password:Satish@123
-    name:Satish Jhanwer
+    email:user@example.com
+    password:<your password>
+    name:Example User
   ```
 
 - Returns
@@ -30,12 +34,12 @@ Steps to generate JWT token
 
 ### Login and Get JWT Token
 
-- URL - `https://battle-royal-api.herokuapp.com/user/login` (POST)
+- URL - `http://localhost:3000/user/login` (POST)
 - Payload
 
   ```bash
-    email:satish.jhanwer@gmail.com
-    password:Satish@123
+    email:user@example.com
+    password:<your password>
   ```
 
 - Returns
@@ -50,7 +54,7 @@ Use token which is generated from previous step for further api calls
 
 ### Get Locations
 
-- URL - `https://battle-royal-api.herokuapp.com/api/list` (GET)
+- URL - `http://localhost:3000/api/list` (GET)
 - Header
 
   ```bash
@@ -61,7 +65,7 @@ Use token which is generated from previous step for further api calls
 
 ### Get Battle Count
 
-- URL - `https://battle-royal-api.herokuapp.com/api/count` (GET)
+- URL - `http://localhost:3000/api/count` (GET)
 - Header
 
   ```bash
@@ -72,7 +76,7 @@ Use token which is generated from previous step for further api calls
 
 ### Search
 
-- URL - `https://battle-royal-api.herokuapp.com/api/search` (GET)
+- URL - `http://localhost:3000/api/search` (GET)
 - Header
 
   ```bash
@@ -83,7 +87,7 @@ Use token which is generated from previous step for further api calls
 
 ### Get Stats
 
-- URL - `https://battle-royal-api.herokuapp.com/api/stats` (GET)
+- URL - `http://localhost:3000/api/stats` (GET)
 - Header
 
   ```bash

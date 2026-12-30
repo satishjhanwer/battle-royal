@@ -4,11 +4,8 @@ const logErrors = (err, req, res, next) => {
 };
 
 const clientErrorHandler = (err, req, res, next) => {
-  if (req.xhr) {
-    res.status(500).send({ error: 'Something failed!' });
-  } else {
-    next(err);
-  }
+  if (res.headersSent) return next(err);
+  res.status(err.status || 500).json({ error: 'Something failed!' });
 };
 
 module.exports = {

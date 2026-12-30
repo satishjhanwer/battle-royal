@@ -5,10 +5,11 @@
   "main": "server.js",
   "scripts": {
     "clean": "rm -rf build && mkdir build",
-    "build-babel": "babel -d ./build . -s --ignore 'node_modules/**'",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "build-babel": "babel -d ./build . -s --ignore \"node_modules/**\"",
+    "test": "npm run build && node --test --test-force-exit ./build/test/api.test.js",
     "build": "npm run clean && npm run build-babel",
     "start": "npm run build && node --trace-warnings ./build/server.js",
+    "import-data": "npm run build && node ./build/utils/data-import.js",
     "lint": "eslint . --fix",
     "dev": "nodemon --exec babel-node server.js"
   },
@@ -19,11 +20,9 @@
   "keywords": [
     "Express",
     "MongoDB",
-    "MLab",
     "Mongoose",
     "Node",
-    "JWT",
-    "Heroku"
+    "JWT"
   ],
   "author": "Satish Jhanwer",
   "license": "MIT",
@@ -32,7 +31,6 @@
   },
   "homepage": "https://github.com/satishjhanwer/battle-royal#readme",
   "dependencies": {
-    "async": "3.2.6",
     "bcryptjs": "3.0.3",
     "body-parser": "2.4.0",
     "csvtojson": "2.0.14",
@@ -45,10 +43,12 @@
     "@babel/cli": "8.0.6",
     "@babel/core": "8.0.7",
     "@babel/eslint-parser": "8.0.7",
+    "@babel/node": "8.1.5",
     "@babel/preset-env": "8.0.7",
     "@eslint/js": "^10.0.1",
     "eslint": "10.12.0",
-    "globals": "^17.13.0"
+    "globals": "^17.13.0",
+    "nodemon": "3.1.15"
   },
   "engines": {
     "node": ">=20.19.0"
