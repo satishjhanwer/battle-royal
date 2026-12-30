@@ -7,7 +7,7 @@ When fixing an item, also remove its entry from "Known breakage" in `CLAUDE.md`,
 
 - [ ] **Built app won't start** [tested]: Babel 8 leaves `import` untransformed. Set `"modules": "commonjs"` on `@babel/preset-env` in `.babelrc` (confirmed to work).
 - [ ] **Every `/api` GET without a body returns 500, even with a valid token** [tested]: `middlewares/token-middleware.js` sets `req.body.userId` while `req.body` is undefined. Store it on `req` instead; nothing reads it today.
-- [ ] **`yarn build` fails on Windows** [tested]: use escaped double quotes around the `--ignore` glob in `build-babel` (`package.json`).
+- [x] **`yarn build` fails on Windows** [tested]: use escaped double quotes around the `--ignore` glob in `build-babel` (`package.json`).
 - [ ] **`yarn dev` fails** [tested]: `nodemon` and `@babel/node` are not in `devDependencies`.
 - [x] **`yarn install --immutable` fails** [tested]: `yarn.lock` is out of sync; run `yarn install` and commit the lockfile.
 

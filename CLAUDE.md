@@ -19,7 +19,6 @@ Env vars: `PORT` (default 3000), `DB_URL` (default `mongodb://localhost:27017/ba
 ## Known breakage (verified 2026-12-30; delete entries as they are fixed)
 
 - **The built app does not start.** `.babelrc` uses `@babel/preset-env` without `modules`, and Babel 8 then leaves `import` untransformed, so Node fails with `ERR_MODULE_NOT_FOUND` on extensionless imports. Setting `"modules": "commonjs"` on the preset fixes it.
-- **`yarn build` fails on Windows.** `build-babel` single-quotes its `--ignore` glob and `build` calls it through `npm run`, so `cmd` passes the quotes literally and Babel compiles `node_modules`. Double quotes work.
 - **`yarn dev` fails.** `nodemon` and `@babel/node` are not declared dependencies.
 - **Every `/api` GET without a body returns 500, even with a valid token.** `verifyJWTMiddleware` sets `req.body.userId`, but `req.body` is `undefined` when no body is parsed.
 - **Lint reports `linebreak-style` errors on every line in CRLF checkouts** (`core.autocrlf=true`). Blobs in git are LF.
