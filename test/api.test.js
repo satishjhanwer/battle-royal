@@ -1,0 +1,69 @@
+// Needs a local MongoDB. Uses its own database, which is dropped before and after the run.
+process.env.PORT = '3999';
+process.env.DB_URL = 'mongodb://localhost:27017/battle-royal-test';
+process.env.TOKEN_SECRET = 'test-secret';
+
+const { test, before, after } = require('node:test');
+const assert = require('node:assert');
+const mongoose = require('mongoose');
+
+const base = `http://localhost:${process.env.PORT}`;
+const credentials = { email: 'arya@example.com', password: 'needle-123' };
+let token;
+
+const post = (path, body) =>
+  fetch(base + path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+const get = (path, headers = { 'x-access-token': token }) => fetch(base + path, { headers });
+
+before(async () => {
+  require('../server');
+  const Battle = require('../models/battle').default;
+  const User = require('../models/user').default;
+  await mongoose.connection.asPromise();
+  await mongoose.connection.dropDatabase();
+  await User.init();
+  await Battle.create([
+    { name: 'A', attacker_king: 'Robb', defender_king: 'Joffrey', location: 'X', region: 'R',
+      attacker_outcome: 'loss', battle_type: 'siege', defender_size: 100 },
+    { name: 'B', attacker_king: 'Robb', defender_king: 'Joffrey', location: 'Y', region: 'R',
+      attacker_outcome: 'win', battle_type: 'ambush', defender_size: 300 },
+    { name: 'C', attacker_king: 'Joffrey', defender_king: 'Balon', location: '', region: 'S',
+      attacker_outcome: 'win', battle_type: 'siege', defender_size: 200 }
+  ]);
+
+  assert.strictEqual((await post('/user/', { ...credentials, name: 'Arya' })).status, 200);
+  const login = await post('/user/login', credentials);
+  assert.strictEqual(login.status, 200);
+  token = (await login.json()).token;
+});
+
+after(async () => {
+  await mongoose.connection.dropDatabase();
+  await mongoose.disconnect();
+});
+
+test('api requires a token', async () => {
+  assert.strictEqual((await get('/api/count', {})).status, 403);
+});
+
+test('count and list', async () => {
+  assert.deepStrictEqual(await (await get('/api/count')).json(), { total: 3 });
+  assert.deepStrictEqual(await (await get('/api/list')).json(), ['X', 'Y']);
+});
+
+test('search matches king on either side and combines filters', async () => {
+  const names = async (qs) => (await (await get(`/api/search?${qs}`)).json()).map((b) => b.name).sort();
+  assert.deepStrictEqual(await names('king=Joffrey'), ['A', 'B', 'C']);
+  assert.deepStrictEqual(await names('king=Joffrey&battle_type=siege'), ['A', 'C']);
+});
+
+test('stats', async () => {
+  const stats = await (await get('/api/stats')).json();
+  assert.strictEqual(stats.most_active.attacker_king, 'Robb');
+  assert.deepStrictEqual(stats.attacker_outcome, { win: 2, loss: 1 });
+  assert.deepStrictEqual(stats.defender_size, { min: 100, max: 300, avg: 200 });
+});

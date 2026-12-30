@@ -6,7 +6,7 @@
   "scripts": {
     "clean": "rm -rf build && mkdir build",
     "build-babel": "babel -d ./build . -s --ignore \"node_modules/**\"",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run build && node --test --test-force-exit ./build/test/api.test.js",
     "build": "npm run clean && npm run build-babel",
     "start": "npm run build && node --trace-warnings ./build/server.js",
     "lint": "eslint . --fix",

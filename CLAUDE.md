@@ -12,7 +12,7 @@ Package manager is Yarn 4 (`packageManager` in `package.json`; `package-lock.jso
 - `yarn build`: wipes `build/` and transpiles the repo into it with Babel
 - `yarn start`: build, then run `build/server.js`
 - `yarn lint`: ESLint **with `--fix`**, so it rewrites files. Use `yarn eslint .` to check only.
-- There are no tests or test runner; `yarn test` always exits 1.
+- `yarn test`: build, then run `test/api.test.js` end to end with Node's test runner. Needs MongoDB on `localhost:27017`; uses and drops its own `battle-royal-test` database. For a single test, after a build: `node --test --test-force-exit --test-name-pattern="stats" ./build/test/api.test.js`
 
 Env vars: `PORT` (default 3000), `DB_URL` (default `mongodb://localhost:27017/battle-royal`), `TOKEN_SECRET` (falls back to a secret hardcoded in `utils/token-generator.js`). Nothing loads `.env`; set them in the shell.
 
