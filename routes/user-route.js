@@ -33,9 +33,13 @@ userRouter
   });
 
 userRouter.route('/login').post(async (req, res, next) => {
+  const { email, password } = req.body ?? {};
+  if (typeof email !== 'string' || typeof password !== 'string') {
+    return res.status(400).json({ error: 'Email and password are required' });
+  }
   try {
-    const user = await User.findOne({ email: req.body.email });
-    if (bcrypt.compareSync(req.body.password, user.password)) {
+    const user = await User.findOne({ email });
+    if (bcrypt.compareSync(password, user.password)) {
       const token = createJWT({ id: user._id });
       return res.json({ token: token });
     }

@@ -82,3 +82,11 @@ test('refuses to start without TOKEN_SECRET', () => {
   assert.notStrictEqual(run.status, 0);
   assert.match(run.stderr, /TOKEN_SECRET environment variable is required/);
 });
+
+test('rejects query operators and unknown fields', async () => {
+  assert.strictEqual((await get('/api/search?$where=true')).status, 400);
+  assert.strictEqual((await get('/api/search?nope=1')).status, 400);
+  assert.strictEqual((await get('/api/search?name=A&name=B')).status, 400);
+  assert.strictEqual((await post('/user/login', { ...credentials, email: { $ne: null } })).status, 400);
+  assert.strictEqual((await post('/user/login')).status, 400);
+});

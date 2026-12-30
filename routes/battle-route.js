@@ -29,6 +29,11 @@ battleRouter.route('/search').get(async (req, res) => {
   const query = req.query;
   const resultantQuery = [];
   for (const key in query) {
+    // Keys become Mongo field names, so anything outside the schema (e.g. $where) is rejected
+    const known = key === 'king' || Object.hasOwn(Battle.schema.paths, key);
+    if (!known || typeof query[key] !== 'string') {
+      return res.status(400).json({ error: `Invalid search parameter: ${key}` });
+    }
     if (key === 'king') {
       resultantQuery.push({
         $or: [{ attacker_king: query[key] }, { defender_king: query[key] }]
