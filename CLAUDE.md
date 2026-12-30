@@ -18,7 +18,6 @@ Env vars: `PORT` (default 3000), `DB_URL` (default `mongodb://localhost:27017/ba
 
 Known issues and planned fixes are tracked in `pending_item.md`.
 
-
 ## Architecture
 
 - `server.js` wires everything. Under `/user/*`, signup and login are public; `GET /user/` applies the token middlewares itself. `/api/*` goes through `tokenMiddleware` (403 if the `x-access-token` header is missing), then `verifyJWTMiddleware` (401 if the token is invalid), then `routes/battle-route.js`.
