@@ -18,7 +18,6 @@ Env vars: `PORT` (default 3000), `DB_URL` (default `mongodb://localhost:27017/ba
 
 ## Known breakage (verified 2026-12-30; delete entries as they are fixed)
 
-- **Lint reports `linebreak-style` errors on every line in CRLF checkouts** (`core.autocrlf=true`). Blobs in git are LF.
 
 ## Architecture
 
