@@ -5,6 +5,7 @@ process.env.TOKEN_SECRET = 'test-secret';
 
 const { test, before, after } = require('node:test');
 const assert = require('node:assert');
+const { spawnSync } = require('node:child_process');
 const mongoose = require('mongoose');
 
 const base = `http://localhost:${process.env.PORT}`;
@@ -73,4 +74,11 @@ test('user list requires a token and hides passwords', async () => {
   const users = await (await get('/user/')).json();
   assert.strictEqual(users[0].email, credentials.email);
   assert.ok(!('password' in users[0]));
+});
+
+test('refuses to start without TOKEN_SECRET', () => {
+  const env = { ...process.env, TOKEN_SECRET: '' };
+  const run = spawnSync(process.execPath, [require.resolve('../utils/token-generator')], { env, encoding: 'utf8' });
+  assert.notStrictEqual(run.status, 0);
+  assert.match(run.stderr, /TOKEN_SECRET environment variable is required/);
 });

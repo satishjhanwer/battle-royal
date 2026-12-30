@@ -1,8 +1,10 @@
 import jwt from 'jsonwebtoken';
 
-const TOKEN_SECRET =
-  process.env.TOKEN_SECRET ||
-  'vNXScU2FWj6Y42vA94DA2ndYY7JWnNnVF837EVSunsEnNHF3vBAcgc9LNepayLDw';
+const TOKEN_SECRET = process.env.TOKEN_SECRET;
+if (!TOKEN_SECRET) {
+  throw new Error('TOKEN_SECRET environment variable is required');
+}
+
 const createJWT = (obj) => jwt.sign(obj, TOKEN_SECRET, { expiresIn: 86400 });
 
 const verifyJWT = (token, callback) =>
