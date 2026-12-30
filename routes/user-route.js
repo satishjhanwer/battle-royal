@@ -3,13 +3,18 @@ import bcrypt from 'bcryptjs';
 import express from 'express';
 import User from '../models/user';
 import { createJWT } from '../utils/token-generator';
+import {
+  tokenMiddleware,
+  verifyJWTMiddleware
+} from '../middlewares/token-middleware';
 
 const userRouter = express.Router();
 
 userRouter
   .route('/')
-  .get((req, res) => {
+  .get(tokenMiddleware, verifyJWTMiddleware, (req, res) => {
     User.find({})
+      .select('-password')
       .then(
         (doc) => res.status(200).json(doc),
         (err) => res.status(400).send(err)

@@ -67,3 +67,10 @@ test('stats', async () => {
   assert.deepStrictEqual(stats.attacker_outcome, { win: 2, loss: 1 });
   assert.deepStrictEqual(stats.defender_size, { min: 100, max: 300, avg: 200 });
 });
+
+test('user list requires a token and hides passwords', async () => {
+  assert.strictEqual((await get('/user/', {})).status, 403);
+  const users = await (await get('/user/')).json();
+  assert.strictEqual(users[0].email, credentials.email);
+  assert.ok(!('password' in users[0]));
+});

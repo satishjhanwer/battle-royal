@@ -22,7 +22,7 @@ Env vars: `PORT` (default 3000), `DB_URL` (default `mongodb://localhost:27017/ba
 
 ## Architecture
 
-- `server.js` wires everything. `/user/*` is entirely public, including `GET /user/`, which returns all user documents with password hashes. `/api/*` goes through `tokenMiddleware` (403 if the `x-access-token` header is missing), then `verifyJWTMiddleware` (500 if the token is invalid), then `routes/battle-route.js`.
+- `server.js` wires everything. Under `/user/*`, signup and login are public; `GET /user/` applies the token middlewares itself. `/api/*` goes through `tokenMiddleware` (403 if the `x-access-token` header is missing), then `verifyJWTMiddleware` (500 if the token is invalid), then `routes/battle-route.js`.
 - `db/mongoose.js` connects as an import side effect; importing `server.js` therefore opens a DB connection and starts listening.
 - `/api/stats` is assembled from two aggregation statics on the Battle model, `findMostActiveData` and `defenderSize`. The route treats the most frequent `attacker_outcome` as wins and the second as losses, and returns 500 if the collection has fewer than two outcomes.
 - `/api/search` passes query params straight into the Mongo filter as field names; only `king` is special, matching attacker or defender. With no params, `$and` is empty and the request returns 500.
