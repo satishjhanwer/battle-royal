@@ -5,7 +5,9 @@
 1. Have a MongoDB instance available
 2. Set the `TOKEN_SECRET` (required), `DB_URL` (default `mongodb://localhost:27017/battle-royal`) and
    `PORT` (default `3000`) env variables
-3. Run `yarn install`, then `yarn start` (or `yarn dev` to reload on changes)
+3. Run `yarn install`
+4. Optionally run `yarn import-data` to load the made-up sample battles from `file/battles.csv` into an empty database
+5. Run `yarn start` (or `yarn dev` to reload on changes)
 
 ## APIs
 

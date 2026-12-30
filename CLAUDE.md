@@ -25,6 +25,6 @@ Known issues and planned fixes are tracked in `pending_item.md`.
 - `/api/stats` is assembled from two aggregation statics on the Battle model, `findMostActiveData` and `defenderSize`. Wins and losses are counted from the `attacker_outcome` values `win` and `loss`.
 - `/api/search` uses query params as Mongo field names, returning 400 for anything that is not a string value on a Battle schema path; only `king` is special, matching attacker or defender. With no params it returns every battle.
 - Collection names are set explicitly: `battle` (singular) and `users`.
-- `utils/data-import.js` (CSV seeding) is unused and cannot run as is: it expects `app.schema.battles` and `file/battles.csv`, neither of which exists. The `battle` collection must be populated some other way.
+- `yarn import-data` runs `utils/data-import.js`, which loads `file/battles.csv` (made-up sample rows) into the `DB_URL` database. It refuses to run if the `battle` collection is not empty.
 
 Models and routers use `export default`; `db/`, `middlewares/` and `utils/` mix ESM `import` with `module.exports`, which only works when Babel outputs CommonJS.

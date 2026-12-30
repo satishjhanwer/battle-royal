@@ -130,3 +130,16 @@ test('saving a user without a password change keeps login working', async () => 
   await user.save();
   assert.strictEqual((await post('/user/login', credentials)).status, 200);
 });
+
+test('import-data loads the CSV once and refuses to add to existing data', async () => {
+  const Battle = require('../models/battle').default;
+  await Battle.deleteMany({});
+  const run = () => spawnSync(process.execPath, [require.resolve('../utils/data-import')], { encoding: 'utf8' });
+  assert.strictEqual(run().status, 0);
+  assert.strictEqual(await Battle.countDocuments({}), 8);
+  const stats = await (await get('/api/stats')).json();
+  assert.deepStrictEqual(stats.attacker_outcome, { win: 6, loss: 2 });
+  assert.deepStrictEqual(stats.defender_size, { min: 200, max: 20000, avg: 37750 / 6 });
+  assert.strictEqual(run().status, 1);
+  assert.strictEqual(await Battle.countDocuments({}), 8);
+});

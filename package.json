@@ -9,6 +9,7 @@
     "test": "npm run build && node --test --test-force-exit ./build/test/api.test.js",
     "build": "npm run clean && npm run build-babel",
     "start": "npm run build && node --trace-warnings ./build/server.js",
+    "import-data": "npm run build && node ./build/utils/data-import.js",
     "lint": "eslint . --fix",
     "dev": "nodemon --exec babel-node server.js"
   },
