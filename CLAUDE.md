@@ -19,7 +19,6 @@ Env vars: `PORT` (default 3000), `DB_URL` (default `mongodb://localhost:27017/ba
 ## Known breakage (verified 2026-12-30; delete entries as they are fixed)
 
 - **`yarn dev` fails.** `nodemon` and `@babel/node` are not declared dependencies.
-- **Every `/api` GET without a body returns 500, even with a valid token.** `verifyJWTMiddleware` sets `req.body.userId`, but `req.body` is `undefined` when no body is parsed.
 - **Lint reports `linebreak-style` errors on every line in CRLF checkouts** (`core.autocrlf=true`). Blobs in git are LF.
 
 ## Architecture

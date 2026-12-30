@@ -12,7 +12,7 @@ const verifyJWTMiddleware = (req, res, next) => {
     if (err) {
       res.status(500).json({ status: 'error', message: err.message });
     } else {
-      req.body.userId = decoded.id;
+      req.userId = decoded.id;
       next();
     }
   });
