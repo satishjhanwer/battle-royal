@@ -57,16 +57,18 @@ battleRouter.route('/stats').get(async (req, res) => {
       Battle.findMostActiveData(),
       Battle.defenderSize()
     ]);
+    const outcome = (name) =>
+      result.AttackerOutcome.find((o) => o._id === name)?.total ?? 0;
     const stats = {
       most_active: {
-        attacker_king: result.AttackerKing[0]._id,
-        defender_king: result.DefenderKing[0]._id,
-        region: result.Region[0]._id,
-        name: result.Name[0]._id
+        attacker_king: result.AttackerKing[0]?._id,
+        defender_king: result.DefenderKing[0]?._id,
+        region: result.Region[0]?._id,
+        name: result.Name[0]?._id
       },
       attacker_outcome: {
-        win: result.AttackerOutcome[0].total,
-        loss: result.AttackerOutcome[1].total
+        win: outcome('win'),
+        loss: outcome('loss')
       },
       defender_size: size.defender_size,
       battle_type: size.battle_type

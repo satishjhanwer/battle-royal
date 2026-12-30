@@ -113,3 +113,13 @@ test('invalid token returns 401', async () => {
 test('search without params returns every battle', async () => {
   assert.strictEqual((await (await get('/api/search')).json()).length, 3);
 });
+
+test('stats counts outcomes by value and handles missing ones', async () => {
+  const Battle = require('../models/battle').default;
+  await Battle.deleteMany({ attacker_outcome: 'win' });
+  assert.deepStrictEqual((await (await get('/api/stats')).json()).attacker_outcome, { win: 0, loss: 1 });
+  await Battle.deleteMany({});
+  const empty = await get('/api/stats');
+  assert.strictEqual(empty.status, 200);
+  assert.deepStrictEqual((await empty.json()).attacker_outcome, { win: 0, loss: 0 });
+});

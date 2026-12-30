@@ -24,7 +24,7 @@ When fixing an item, also remove its entry from "Known breakage" in `CLAUDE.md`,
 - [x] **Failed login returns 500** [read]: both a wrong password and an unknown email (`user` is null) should return 401.
 - [x] **Invalid token returns 500** [tested]: should be 401.
 - [x] **`/api/search` with no params returns 500** [read]: the `$and` array is empty.
-- [ ] **`/api/stats` win/loss is guessed by frequency** [read]: it assumes the most common outcome is a win, and returns 500 with fewer than two outcomes. Look outcomes up by value.
+- [x] **`/api/stats` win/loss is guessed by frequency** [read]: it assumes the most common outcome is a win, and returns 500 with fewer than two outcomes. Look outcomes up by value.
 - [ ] **Password is re-hashed on every user save** [read]: the `pre('save')` hook in `models/user.js` lacks an `isModified('password')` check. Not triggered today, but re-saving an existing user would break their login.
 
 ## 4. Tooling and cleanup
