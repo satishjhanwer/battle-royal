@@ -123,3 +123,10 @@ test('stats counts outcomes by value and handles missing ones', async () => {
   assert.strictEqual(empty.status, 200);
   assert.deepStrictEqual((await empty.json()).attacker_outcome, { win: 0, loss: 0 });
 });
+
+test('saving a user without a password change keeps login working', async () => {
+  const user = await require('../models/user').default.findOne({ email: credentials.email });
+  user.name = 'No One';
+  await user.save();
+  assert.strictEqual((await post('/user/login', credentials)).status, 200);
+});
