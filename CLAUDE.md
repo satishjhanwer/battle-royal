@@ -16,7 +16,7 @@ Package manager is Yarn 4 (`packageManager` in `package.json`; `package-lock.jso
 
 Env vars: `PORT` (default 3000), `DB_URL` (default `mongodb://localhost:27017/battle-royal`), `TOKEN_SECRET` (required; the app throws at startup without it). Nothing loads `.env`; set them in the shell.
 
-## Known breakage (verified 2026-12-30; delete entries as they are fixed)
+Known issues and planned fixes are tracked in `pending_item.md`.
 
 
 ## Architecture
