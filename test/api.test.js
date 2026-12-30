@@ -109,3 +109,7 @@ test('failed login returns 401', async () => {
 test('invalid token returns 401', async () => {
   assert.strictEqual((await get('/api/count', { 'x-access-token': 'bad' })).status, 401);
 });
+
+test('search without params returns every battle', async () => {
+  assert.strictEqual((await (await get('/api/search')).json()).length, 3);
+});

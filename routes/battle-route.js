@@ -44,7 +44,7 @@ battleRouter.route('/search').get(async (req, res) => {
   }
 
   try {
-    const result = await Battle.find({ $and: resultantQuery });
+    const result = await Battle.find(resultantQuery.length ? { $and: resultantQuery } : {});
     return res.json(result);
   } catch {
     return res.status(500).send('Something got broke, We are working on it.');
